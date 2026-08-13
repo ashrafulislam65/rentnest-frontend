@@ -6,6 +6,7 @@ export interface User {
   email: string;
   role: UserRole;
   isBanned?: boolean;
+  avatar?: string | null;
   createdAt?: string;
 }
 
