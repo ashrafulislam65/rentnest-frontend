@@ -10,9 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { useTenantRentals } from '@/hooks/useRentals';
-import { useMyPayments } from '@/hooks/usePayments';
 import { useCreateReview } from '@/hooks/useReviews';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 
 function ReviewForm({ propertyId, onDone }: { propertyId: string; onDone: () => void }) {
   const [rating, setRating] = useState(0);
@@ -21,10 +20,7 @@ function ReviewForm({ propertyId, onDone }: { propertyId: string; onDone: () => 
 
   const handleSubmit = () => {
     if (rating === 0) return;
-    submitReview(
-      { propertyId, rating, comment },
-      { onSuccess: onDone }
-    );
+    submitReview({ propertyId, rating, comment }, { onSuccess: onDone });
   };
 
   return (
@@ -54,7 +50,6 @@ function ReviewForm({ propertyId, onDone }: { propertyId: string; onDone: () => 
 
 function TenantDashboardContent() {
   const { data: rentals, isLoading: rentalsLoading } = useTenantRentals();
-  const { data: payments, isLoading: paymentsLoading } = useMyPayments();
   const [reviewingId, setReviewingId] = useState<string | null>(null);
 
   return (
@@ -106,10 +101,7 @@ function TenantDashboardContent() {
                   </div>
 
                   {reviewingId === rental.id && (
-                    <ReviewForm
-                      propertyId={rental.propertyId}
-                      onDone={() => setReviewingId(null)}
-                    />
+                    <ReviewForm propertyId={rental.propertyId} onDone={() => setReviewingId(null)} />
                   )}
                 </div>
               ))}
@@ -118,28 +110,13 @@ function TenantDashboardContent() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Payment History</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {paymentsLoading && <Skeleton className="h-24 w-full" />}
-          {!paymentsLoading && payments?.length === 0 && (
-            <p className="text-muted-foreground">No payments yet.</p>
-          )}
-          {!paymentsLoading && payments && payments.length > 0 && (
-            <div className="divide-y divide-border">
-              {payments.map((p) => (
-                <div key={p.id} className="flex items-center justify-between py-3">
-                  <span className="text-sm text-muted-foreground">{formatDate(p.createdAt ?? '')}</span>
-                  <span className="font-medium">{formatCurrency(p.amount)}</span>
-                  <span className="text-sm text-muted-foreground">{p.status}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <div className="text-sm text-muted-foreground">
+        Looking for your payment history? Check the{' '}
+        <Link href="/dashboard/tenant/payments" className="text-accent hover:underline">
+          Payments
+        </Link>{' '}
+        page in the sidebar.
+      </div>
     </div>
   );
 }

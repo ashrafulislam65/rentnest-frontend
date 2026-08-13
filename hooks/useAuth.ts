@@ -123,3 +123,20 @@ export function useRegister() {
     },
   });
 }
+export function useUpdateProfile() {
+  const setUser = useAuthStore((s) => s.setUser);
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (payload: { name: string }) => {
+      const res = await apiClient.patch<ApiResponse<User>>('/auth/profile', payload);
+      return res.data.data;
+    },
+    onSuccess: (user) => {
+      setUser(user);
+      queryClient.invalidateQueries({ queryKey: ['me'] });
+      toast.success('Profile updated');
+    },
+    onError: (error) => toast.error(getApiErrorMessage(error)),
+  });
+}
