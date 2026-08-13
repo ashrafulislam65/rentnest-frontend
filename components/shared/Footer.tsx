@@ -16,6 +16,8 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link href="/properties" className="hover:text-accent">Browse Properties</Link></li>
             <li><Link href="/register" className="hover:text-accent">List Your Property</Link></li>
+            <li><Link href="/about" className="hover:text-accent">About Us</Link></li>
+            <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
           </ul>
         </div>
 
@@ -31,7 +33,7 @@ export function Footer() {
           <p className="text-sm font-semibold">Contact</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>support@rentnest.com</li>
-            <li>+880 1XXX-XXXXXX</li>
+            <li>+880 1700-000000</li>
           </ul>
         </div>
       </div>

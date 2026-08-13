@@ -7,6 +7,14 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '../../store/auth-store';
+import { ThemeToggle } from './ThemeToggle';
+import { ProfileDropdown } from './ProfileDropdown';
+
+const NAV_LINKS = [
+  { href: '/properties', label: 'Properties' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 
 const DASHBOARD_PATH: Record<string, string> = {
   TENANT: '/dashboard/tenant',
@@ -27,15 +35,18 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 sm:flex">
-          <Link
-            href="/properties"
-            className={cn(
-              'text-sm font-medium transition-colors hover:text-foreground',
-              pathname.startsWith('/properties') ? 'text-accent' : 'text-foreground/80'
-            )}
-          >
-            Properties
-          </Link>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                'text-sm font-medium transition-colors hover:text-foreground',
+                pathname.startsWith(link.href) ? 'text-accent' : 'text-foreground/80'
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
           {user && (
             <Link
               href={DASHBOARD_PATH[user.role]}
@@ -50,6 +61,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex">
+          <ThemeToggle />
           {!user && (
             <>
               <Link href="/login" className="text-sm font-medium hover:text-accent">
@@ -62,35 +74,37 @@ export function Navbar() {
               </Link>
             </>
           )}
-          {user && (
-            <Button variant="outline" size="sm" onClick={logout}>
-              Log out
-            </Button>
-          )}
+          {user && <ProfileDropdown />}
         </div>
 
-        <button
-          className="p-2 sm:hidden"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 sm:hidden">
+          <ThemeToggle />
+          <button
+            className="p-2"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
         <nav className="border-t border-border bg-background px-4 py-4 sm:hidden">
           <div className="flex flex-col gap-1">
-            <Link
-              href="/properties"
-              onClick={() => setMenuOpen(false)}
-              className={cn(
-                'rounded-md px-3 py-2.5 text-sm font-medium',
-                pathname.startsWith('/properties') ? 'bg-secondary text-accent' : 'text-foreground/80'
-              )}
-            >
-              Properties
-            </Link>
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={cn(
+                  'rounded-md px-3 py-2.5 text-sm font-medium',
+                  pathname.startsWith(link.href) ? 'bg-secondary text-accent' : 'text-foreground/80'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
 
             {user && (
               <Link
@@ -123,16 +137,9 @@ export function Navbar() {
             )}
 
             {user && (
-              <Button
-                variant="outline"
-                className="mt-2"
-                onClick={() => {
-                  setMenuOpen(false);
-                  logout();
-                }}
-              >
-                Log out
-              </Button>
+              <div className="mt-3 border-t border-border pt-3">
+                <ProfileDropdown onClose={() => setMenuOpen(false)} />
+              </div>
             )}
           </div>
         </nav>

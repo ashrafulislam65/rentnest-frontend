@@ -46,6 +46,26 @@
   --radius: 0.5rem;
 }
 
+.dark {
+  --background: 20 14% 12%;
+  --foreground: 36 33% 97%;
+  --card: 20 14% 16%;
+  --card-foreground: 36 33% 97%;
+  --primary: 36 33% 97%;
+  --primary-foreground: 20 14% 12%;
+  --secondary: 20 10% 20%;
+  --secondary-foreground: 36 33% 97%;
+  --muted: 20 10% 20%;
+  --muted-foreground: 30 15% 70%;
+  --accent: 14 72% 48%;
+  --accent-foreground: 36 33% 97%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 36 33% 97%;
+  --border: 20 10% 24%;
+  --input: 20 10% 24%;
+  --ring: 14 72% 48%;
+}
+
 * {
   border-color: hsl(var(--border));
 }
