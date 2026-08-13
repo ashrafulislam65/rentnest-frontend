@@ -128,7 +128,7 @@ export function useUpdateProfile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (payload: { name: string }) => {
+    mutationFn: async (payload: { name: string; avatar?: string }) => {
       const res = await apiClient.patch<ApiResponse<User>>('/auth/profile', payload);
       return res.data.data;
     },

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+import { UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +14,7 @@ export function ProfileForm({ role }: { role: string }) {
   const { user } = useAuthStore();
   const { mutate: updateProfile, isPending } = useUpdateProfile();
   const [name, setName] = useState(user?.name ?? '');
+  const [avatar, setAvatar] = useState(user?.avatar ?? '');
 
   return (
     <div className="max-w-lg space-y-8">
@@ -25,6 +28,27 @@ export function ProfileForm({ role }: { role: string }) {
           <CardTitle>Account Information</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="flex items-center gap-4">
+            {avatar ? (
+              <div className="relative h-16 w-16 overflow-hidden rounded-full bg-muted">
+                <Image src={avatar} alt="Avatar" fill className="object-cover" unoptimized />
+              </div>
+            ) : (
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary text-muted-foreground">
+                <UserCircle className="h-9 w-9" />
+              </div>
+            )}
+            <div className="flex-1 space-y-1.5">
+              <Label htmlFor="avatar">Profile picture URL</Label>
+              <Input
+                id="avatar"
+                placeholder="https://..."
+                value={avatar}
+                onChange={(e) => setAvatar(e.target.value)}
+              />
+            </div>
+          </div>
+
           <div className="space-y-1.5">
             <Label htmlFor="name">Full name</Label>
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -41,7 +65,7 @@ export function ProfileForm({ role }: { role: string }) {
           <Button
             variant="accent"
             disabled={isPending || !name.trim()}
-            onClick={() => updateProfile({ name: name.trim() })}
+            onClick={() => updateProfile({ name: name.trim(), avatar: avatar.trim() || undefined })}
           >
             {isPending ? 'Saving...' : 'Save Changes'}
           </Button>
