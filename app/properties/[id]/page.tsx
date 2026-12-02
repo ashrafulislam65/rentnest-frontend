@@ -23,6 +23,7 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
   const { mutate: requestRental, isPending } = useSubmitRentalRequest();
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  const today = new Date().toISOString().split('T')[0];
 
   const handleRequest = () => {
     if (!user) {
@@ -32,6 +33,10 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
     if (user.role !== 'TENANT') return;
     if (!startDate || !endDate) {
       toast.error('Please select both move-in and move-out dates');
+      return;
+    }
+    if (endDate <= startDate) {
+      toast.error('Move-out date must be after move-in date');
       return;
     }
     requestRental({ propertyId: id, startDate, endDate });
@@ -130,6 +135,7 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
                     />
                   ))}
                 </div>
+                <p className="mt-2 text-sm font-medium">{review.tenant?.name ?? 'Tenant'}</p>
                 {review.comment && <p className="mt-2 text-sm text-foreground/80">{review.comment}</p>}
               </div>
             ))}
@@ -144,6 +150,7 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
               <label className="text-sm font-medium">Move-in date</label>
               <input
                 type="date"
+                min={today}
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -153,6 +160,7 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
               <label className="text-sm font-medium">Move-out date</label>
               <input
                 type="date"
+                min={startDate || today}
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -170,8 +178,8 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ id: 
           {isPending
             ? 'Submitting request...'
             : !property.isAvailable
-            ? 'Not Available'
-            : 'Request to Rent'}
+              ? 'Not Available'
+              : 'Request to Rent'}
         </Button>
         {user && user.role !== 'TENANT' && (
           <p className="mt-2 text-sm text-muted-foreground">Only tenant accounts can request rentals.</p>

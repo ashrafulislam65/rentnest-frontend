@@ -10,7 +10,8 @@ import { Label } from '../../../components/ui/label';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 
-export default function LoginPage() {
+
+export default function LoginForm() {
   const {
     register,
     handleSubmit,

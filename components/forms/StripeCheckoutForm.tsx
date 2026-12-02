@@ -32,14 +32,14 @@ export function StripeCheckoutForm({
       return;
     }
 
-    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+        const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
       payment_method: { card: cardElement },
     });
 
     if (error) {
+      // Stay on the page so the user can fix the card and retry
       toast.error(error.message ?? 'Payment failed. Please try again.');
       setIsProcessing(false);
-      router.push('/payment/cancel');
       return;
     }
 
@@ -52,10 +52,13 @@ export function StripeCheckoutForm({
         });
         router.push('/payment/success');
       } catch {
-        router.push('/payment/cancel');
+        toast.error('Your card was charged but we could not confirm it. Please contact support.');
+        router.push('/dashboard/tenant');
       }
+      return;
     }
 
+    toast.error('Payment was not completed. Please try again.');
     setIsProcessing(false);
   };
 

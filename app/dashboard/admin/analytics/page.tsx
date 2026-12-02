@@ -5,8 +5,19 @@ import { DashboardShell } from '@/components/shared/DashboardShell';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAdminProperties, useAdminRentals, useAdminUsers } from '@/hooks/useAdmin';
-import { BarChart } from 'lucide-react';
-
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+} from 'recharts';
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING: '#e0a12e',

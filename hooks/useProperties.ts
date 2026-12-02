@@ -33,7 +33,7 @@ export function useProperty(id: string) {
     queryKey: ['property', id],
     queryFn: async () => {
       const res = await apiClient.get<ApiResponse<Property>>(`/properties/${id}`);
-      return res.data.data;
+            return res.data.data;
     },
     enabled: !!id,
   });

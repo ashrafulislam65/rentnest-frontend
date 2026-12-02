@@ -38,15 +38,21 @@ export interface Rental {
   property?: Property;
   tenantId: string;
   tenant?: User;
+  startDate: string;
+  endDate: string;
   status: RentalStatus;
+  payment?: Payment | null;
   createdAt: string;
 }
 
 export interface Payment {
   id: string;
-  rentalId: string;
+  rentalRequestId: string;
   amount: number;
+  transactionId?: string;
+  method?: string;
   status: string;
+  paidAt?: string | null;
   createdAt?: string;
 }
 
@@ -54,11 +60,11 @@ export interface Review {
   id: string;
   propertyId: string;
   tenantId: string;
+  tenant?: { id: string; name: string };
   rating: number;
   comment: string;
   createdAt?: string;
 }
-
 // Generic API envelope shape used by the backend's globalErrorHandler / success responses
 export interface ApiResponse<T> {
   success: boolean;

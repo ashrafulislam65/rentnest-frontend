@@ -22,7 +22,10 @@ apiClient.interceptors.response.use(
     const isAuthRequest =
       error.config?.url?.includes('/auth/login') || error.config?.url?.includes('/auth/register');
 
-    if (error.response?.status === 401 && !isAuthRequest) {
+        const status = error.response?.status;
+    const isBanned = status === 403 && /banned/i.test(error.response?.data?.message ?? '');
+
+    if ((status === 401 || isBanned) && !isAuthRequest) {
       Cookies.remove('accessToken');
       if (typeof window !== 'undefined') {
         window.location.href = '/login';
