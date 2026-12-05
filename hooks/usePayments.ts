@@ -46,3 +46,29 @@ export function useMyPayments() {
     },
   });
 }
+export interface Invoice {
+  invoiceNumber: string;
+  issuedAt: string;
+  status: string;
+  currency: string;
+  paymentMethod: string;
+  transactionId: string;
+  tenant: { id: string; name: string; email: string };
+  landlord: { id: string; name: string; email: string };
+  property: { id: string; title: string; location: string };
+  period: { startDate: string; endDate: string };
+  items: { description: string; quantity: number; unitPrice: number; total: number }[];
+  subtotal: number;
+  total: number;
+}
+
+export function useInvoice(paymentId: string) {
+  return useQuery({
+    queryKey: ['invoice', paymentId],
+    queryFn: async () => {
+      const res = await apiClient.get<ApiResponse<Invoice>>(`/payments/${paymentId}/invoice`);
+      return res.data.data;
+    },
+    enabled: !!paymentId,
+  });
+}

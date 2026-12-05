@@ -77,3 +77,12 @@ body {
 .font-display {
   font-family: var(--font-display);
 }
+@media print {
+  body > :not(main) {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

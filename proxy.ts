@@ -4,7 +4,7 @@ export function proxy(req: NextRequest) {
     const token = req.cookies.get('accessToken')?.value;
     const path = req.nextUrl.pathname;
 
-    if (path.startsWith('/dashboard') && !token) {
+        if ((path.startsWith('/dashboard') || path.startsWith('/invoice')) && !token) {
         const loginUrl = new URL('/login', req.url);
         loginUrl.searchParams.set('redirect', path);
         return NextResponse.redirect(loginUrl);
@@ -14,5 +14,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*'],
+        matcher: ['/dashboard/:path*', '/invoice/:path*'],
 };

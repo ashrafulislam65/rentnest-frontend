@@ -32,7 +32,7 @@ export function StripeCheckoutForm({
       return;
     }
 
-        const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
       payment_method: { card: cardElement },
     });
 
@@ -45,12 +45,12 @@ export function StripeCheckoutForm({
 
     if (paymentIntent?.status === 'succeeded') {
       try {
-        await confirmPayment({
+        const payment = await confirmPayment({
           rentalRequestId,
           transactionId: paymentIntent.id,
           amount: paymentIntent.amount / 100,
         });
-        router.push('/payment/success');
+        router.push(`/payment/success?payment=${payment.id}`);
       } catch {
         toast.error('Your card was charged but we could not confirm it. Please contact support.');
         router.push('/dashboard/tenant');

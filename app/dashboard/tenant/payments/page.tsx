@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMyPayments } from '@/hooks/usePayments';
 import { formatCurrency, formatDate } from '@/lib/utils';
+import Link from 'next/link';
 
 function PaymentsContent() {
   const { data: payments, isLoading } = useMyPayments();
@@ -31,6 +32,9 @@ function PaymentsContent() {
                 <div key={p.id} className="flex items-center justify-between py-3">
                   <span className="text-sm text-muted-foreground">{formatDate(p.createdAt ?? '')}</span>
                   <span className="font-medium">{formatCurrency(p.amount)}</span>
+                                    <Link href={`/invoice/${p.id}`} className="text-sm text-accent hover:underline">
+                    Invoice
+                  </Link>
                   <span className="text-sm text-muted-foreground">{p.status}</span>
                 </div>
               ))}
