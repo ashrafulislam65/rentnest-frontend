@@ -9,6 +9,7 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Pagination } from '@/components/shared/Pagination';
 import { useAdminRentals } from '@/hooks/useAdmin';
 import { formatDate } from '@/lib/utils';
+import Link from 'next/link';
 
 const PAGE_SIZE = 10;
 
@@ -46,7 +47,12 @@ function AdminRentalsContent() {
                         {r.tenant?.name ?? 'Tenant'} · {formatDate(r.createdAt)}
                       </p>
                     </div>
-                    <StatusBadge status={r.status} />
+                    <div className="flex items-center gap-3">
+                      <Link href={`/dashboard/admin/rentals/${r.id}`} className="text-sm text-accent hover:underline">
+                        Timeline
+                      </Link>
+                      <StatusBadge status={r.status} />
+                    </div>
                   </div>
                 ))}
               </div>

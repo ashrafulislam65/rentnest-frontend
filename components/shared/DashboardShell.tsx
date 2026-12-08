@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, Home, ListChecks, Users, Tag, LogOut, Menu, X,
   CreditCard, UserCircle, Settings, BarChart3, Building2, ClipboardList,
-  ChevronDown, type LucideIcon,
+  ChevronDown, History, type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth-store';
@@ -39,6 +39,7 @@ const NAV_ITEMS: Record<'TENANT' | 'LANDLORD' | 'ADMIN', NavItem[]> = {
     { label: 'Rentals', href: '/dashboard/admin/rentals', icon: ClipboardList },
     { label: 'Categories', href: '/dashboard/admin/categories', icon: Tag },
     { label: 'Analytics', href: '/dashboard/admin/analytics', icon: BarChart3 },
+    { label: 'Activity Logs', href: '/dashboard/admin/logs', icon: History },
   ],
 };
 

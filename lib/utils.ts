@@ -28,3 +28,24 @@ export const PLACEHOLDER_IMAGE =
       <text x="50%" y="50%" font-family="sans-serif" font-size="28" fill="hsl(20,8%,55%)" text-anchor="middle" dominant-baseline="middle">RentNest</text>
     </svg>`
   );
+  export function formatDateTime(date: string) {
+  return new Date(date).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+export function humanizeAction(action: string) {
+  const text = action.replace(/_/g, ' ').toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export function summarizeMetadata(meta: Record<string, unknown> | null) {
+  if (!meta) return '';
+  return Object.entries(meta)
+    .map(([key, value]) => `${key}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : String(value)}`)
+    .join(' · ');
+}

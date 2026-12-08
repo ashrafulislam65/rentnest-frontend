@@ -6,6 +6,7 @@ import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useConfirmPayment } from '@/hooks/usePayments';
+import { apiClient } from '@/lib/api-client';
 
 export function StripeCheckoutForm({
   clientSecret,
@@ -38,6 +39,9 @@ export function StripeCheckoutForm({
 
     if (error) {
       // Stay on the page so the user can fix the card and retry
+      apiClient
+        .post('/payments/report-failure', { rentalRequestId, reason: error.message, code: error.code })
+        .catch(() => { });
       toast.error(error.message ?? 'Payment failed. Please try again.');
       setIsProcessing(false);
       return;
