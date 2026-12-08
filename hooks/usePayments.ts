@@ -87,13 +87,4 @@ export interface Invoice {
   subtotal: number;
   total: number;
 }
-export function useInvoice(paymentId: string) {
-  return useQuery({
-    queryKey: ['invoice', paymentId],
-    queryFn: async () => {
-      const res = await apiClient.get<ApiResponse<Invoice>>(`/payments/${paymentId}/invoice`);
-      return res.data.data;
-    },
-    enabled: !!paymentId,
-  });
-}
+
