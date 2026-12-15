@@ -1,4 +1,4 @@
-export type UserRole = 'TENANT' | 'LANDLORD' | 'ADMIN';
+export type UserRole = 'TENANT' | 'LANDLORD' | 'ADMIN' | 'SUPER_ADMIN'
 
 export interface User {
   id: string;
@@ -8,6 +8,7 @@ export interface User {
   isBanned?: boolean;
   avatar?: string | null;
   createdAt?: string;
+  permissions?: string[];
 }
 
 export interface Category {

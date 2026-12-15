@@ -7,11 +7,13 @@ import { useCurrentUser } from '@/hooks/useAuth';
 
 import { UserRole } from '../../types';
 import { Skeleton } from '../ui/skeleton';
+import { canAccessRole } from '@/lib/permissions';
 
 const DASHBOARD_PATH: Record<UserRole, string> = {
-  TENANT: '/dashboard/tenant',
-  LANDLORD: '/dashboard/landlord',
   ADMIN: '/dashboard/admin',
+  SUPER_ADMIN: '/dashboard/admin',
+  LANDLORD: '/dashboard/landlord',
+  TENANT: '/dashboard/tenant',
 };
 
 // Wrap each role dashboard's layout with this. Redirects away if the
@@ -21,7 +23,7 @@ export function RoleGuard({ role, children }: { role: UserRole; children: React.
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && user && user.role !== role) {
+    if (!isLoading && user && !canAccessRole(user.role, role)) {
       router.replace(DASHBOARD_PATH[user.role]);
     }
   }, [isLoading, user, role, router]);
@@ -35,7 +37,7 @@ export function RoleGuard({ role, children }: { role: UserRole; children: React.
     );
   }
 
-  if (!user || user.role !== role) return null;
+  if (!user || !canAccessRole(user.role, role)) return null;
 
   return <>{children}</>;
 }

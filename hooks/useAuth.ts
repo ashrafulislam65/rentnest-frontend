@@ -27,6 +27,7 @@ interface LoginResponse {
 
 const DASHBOARD_PATH: Record<UserRole, string> = {
   ADMIN: '/dashboard/admin',
+  SUPER_ADMIN: '/dashboard/admin',
   LANDLORD: '/dashboard/landlord',
   TENANT: '/dashboard/tenant',
 };
