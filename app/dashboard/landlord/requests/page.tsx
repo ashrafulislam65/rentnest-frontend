@@ -8,9 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useHandleRentalRequest, useLandlordRequests } from '@/hooks/useRentals';
 import { formatDate } from '@/lib/utils';
+import type { RentalWithRoom } from '@/types/listing';
 
 function LandlordRequestsContent() {
-  const { data: requests, isLoading } = useLandlordRequests();
+  const { data, isLoading } = useLandlordRequests();
+  const requests = data as RentalWithRoom[] | undefined;
   const { mutate: handleRequest, isPending } = useHandleRentalRequest();
 
   return (
@@ -34,7 +36,10 @@ function LandlordRequestsContent() {
               {requests.map((r) => (
                 <div key={r.id} className="flex items-center justify-between py-4">
                   <div>
-                    <p className="font-medium">{r.property?.title ?? 'Property'}</p>
+                    <p className="font-medium">
+                      {r.property?.title ?? 'Property'}
+                      {r.room?.name ? ` · ${r.room.name}` : ''}
+                    </p>
                     <p className="text-sm text-muted-foreground">
                       Requested by {r.tenant?.name ?? 'Tenant'} · {formatDate(r.createdAt)}
                     </p>

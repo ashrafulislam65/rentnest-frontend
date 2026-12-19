@@ -9,18 +9,21 @@ const DASHBOARD_PATH: Record<string, string> = {
     TENANT: '/dashboard/tenant',
     LANDLORD: '/dashboard/landlord',
     ADMIN: '/dashboard/admin',
+    SUPER_ADMIN: '/dashboard/admin',
 };
 
 const PROFILE_PATH: Record<string, string | null> = {
     TENANT: '/dashboard/tenant/profile',
     LANDLORD: '/dashboard/landlord/profile',
     ADMIN: null,
+    SUPER_ADMIN: null,
 };
 
 const ROLE_LABEL: Record<string, string> = {
     TENANT: 'Tenant',
     LANDLORD: 'Landlord',
     ADMIN: 'Admin',
+    SUPER_ADMIN: 'Super Admin',
 };
 
 export function ProfileDropdown({ onClose }: { onClose?: () => void }) {
@@ -49,8 +52,8 @@ export function ProfileDropdown({ onClose }: { onClose?: () => void }) {
             .toUpperCase()
         : '?';
 
-    const dashboardHref = DASHBOARD_PATH[user.role];
-    const profileHref = PROFILE_PATH[user.role];
+    const dashboardHref = DASHBOARD_PATH[user.role] ?? '/dashboard/admin';
+    const profileHref = PROFILE_PATH[user.role] ?? null;
 
     function handleItemClick() {
         setOpen(false);
@@ -88,7 +91,7 @@ export function ProfileDropdown({ onClose }: { onClose?: () => void }) {
                         <p className="truncate text-sm font-semibold">{user.name}</p>
                         <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                         <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                            {ROLE_LABEL[user.role]}
+                            {ROLE_LABEL[user.role] ?? user.role}
                         </span>
                     </div>
 

@@ -79,7 +79,7 @@ function TenantDashboardContent() {
                 <div key={rental.id} className="py-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{rental.property?.title ?? 'Property'}</p>
+                      <p className="font-medium">{rental.property?.title ?? 'Property'}{(rental as { room?: { name: string } }).room?.name ? ` · ${(rental as { room?: { name: string } }).room!.name}` : ''}</p>
                       <p className="text-sm text-muted-foreground">{formatDate(rental.createdAt)}</p>
                     </div>
                     <div className="flex items-center gap-3">

@@ -3,14 +3,16 @@
 import Link from 'next/link';
 import { RoleGuard } from '@/components/shared/RoleGuard';
 import { DashboardShell } from '@/components/shared/DashboardShell';
+import { VerificationBadge } from '@/components/shared/VerificationBadge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { useDeleteProperty, useLandlordProperties } from '@/hooks/useProperties';
+import { useDeleteProperty } from '@/hooks/useProperties';
+import { useMyListings } from '@/hooks/useListings';
 import { useLandlordRequests } from '@/hooks/useRentals';
 
 function LandlordDashboardContent() {
-  const { data: properties, isLoading: propertiesLoading } = useLandlordProperties();
+  const { data: properties, isLoading: propertiesLoading } = useMyListings();
   const { data: requests, isLoading: requestsLoading } = useLandlordRequests();
   const { mutate: deleteProperty, isPending: isDeleting } = useDeleteProperty();
 
@@ -68,6 +70,12 @@ function LandlordDashboardContent() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
+                    {p.holderType === 'LEASEHOLDER' && <VerificationBadge status={p.verificationStatus} />}
+                    <Link href="/dashboard/landlord/listings">
+                      <Button size="sm" variant="outline">
+                        Rooms{(p.rooms?.length ?? 0) > 0 ? ` (${p.rooms!.length})` : ''}
+                      </Button>
+                    </Link>
                     <Link href={`/dashboard/landlord/properties/${p.id}/edit`}>
                       <Button size="sm" variant="outline">
                         Edit

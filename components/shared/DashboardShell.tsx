@@ -5,19 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard, Home, ListChecks, Users, Tag, LogOut, Menu, X,
-  CreditCard, UserCircle, ShieldCheck, Settings, BarChart3, Building2, ClipboardList,
-  ChevronDown, History, type LucideIcon,
+  CreditCard, UserCircle, Settings, BarChart3, Building2, ClipboardList,
+  ChevronDown, ScrollText, ShieldCheck, BadgeCheck, DoorOpen, type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth-store';
-import type { PermissionKey } from '@/lib/permissions';
+import { hasPermission, type PermissionKey } from '@/lib/permissions';
 
 interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
-  perm?: PermissionKey;
-  superOnly?: boolean;
+  perm?: PermissionKey; // sub-admin needs this permission
+  superOnly?: boolean; // Super Admin only
 }
 
 const NAV_ITEMS: Record<'TENANT' | 'LANDLORD' | 'ADMIN', NavItem[]> = {
@@ -29,6 +29,7 @@ const NAV_ITEMS: Record<'TENANT' | 'LANDLORD' | 'ADMIN', NavItem[]> = {
   ],
   LANDLORD: [
     { label: 'Overview', href: '/dashboard/landlord', icon: LayoutDashboard },
+    { label: 'My Listings', href: '/dashboard/landlord/listings', icon: DoorOpen },
     { label: 'Add Property', href: '/dashboard/landlord/properties/new', icon: Home },
     { label: 'Requests', href: '/dashboard/landlord/requests', icon: ListChecks },
     { label: 'Analytics', href: '/dashboard/landlord/analytics', icon: BarChart3 },
@@ -36,10 +37,14 @@ const NAV_ITEMS: Record<'TENANT' | 'LANDLORD' | 'ADMIN', NavItem[]> = {
     { label: 'Settings', href: '/dashboard/landlord/settings', icon: Settings },
   ],
   ADMIN: [
+    { label: 'Overview', href: '/dashboard/admin', icon: LayoutDashboard },
     { label: 'Users', href: '/dashboard/admin/users', icon: Users, perm: 'MANAGE_USERS' },
     { label: 'Properties', href: '/dashboard/admin/properties', icon: Building2, perm: 'MANAGE_PROPERTIES' },
+    { label: 'Listing Review', href: '/dashboard/admin/listings', icon: BadgeCheck, perm: 'VERIFY_LISTINGS' },
     { label: 'Rentals', href: '/dashboard/admin/rentals', icon: ClipboardList, perm: 'VIEW_RENTALS' },
-    { label: 'Activity Logs', href: '/dashboard/admin/logs', icon: History, perm: 'VIEW_LOGS' },
+    { label: 'Categories', href: '/dashboard/admin/categories', icon: Tag, perm: 'MANAGE_CATEGORIES' },
+    { label: 'Analytics', href: '/dashboard/admin/analytics', icon: BarChart3 },
+    { label: 'Activity Logs', href: '/dashboard/admin/logs', icon: ScrollText, perm: 'VIEW_LOGS' },
     { label: 'Admin Team', href: '/dashboard/admin/team', icon: ShieldCheck, superOnly: true },
   ],
 };
@@ -104,10 +109,15 @@ export function DashboardShell({
 }) {
   const pathname = usePathname();
   const { user } = useAuthStore();
-  const items = NAV_ITEMS[role];
+  const items = NAV_ITEMS[role].filter((item) => {
+    if (role !== 'ADMIN') return true;
+    if (item.superOnly) return user?.role === 'SUPER_ADMIN';
+    return item.perm ? hasPermission(user, item.perm) : true;
+  });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const panelLabel = role === 'TENANT' ? 'Tenant' : role === 'LANDLORD' ? 'Landlord' : 'Admin';
+  const panelLabel =
+    role === 'TENANT' ? 'Tenant' : role === 'LANDLORD' ? 'Landlord' : user?.role === 'SUPER_ADMIN' ? 'Super Admin' : 'Admin';
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col sm:flex-row">

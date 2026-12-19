@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { useAuthStore } from '../../store/auth-store';
 import { ThemeToggle } from './ThemeToggle';
 import { ProfileDropdown } from './ProfileDropdown';
+import { dashboardPathFor } from '@/lib/permissions';
 
 const NAV_LINKS = [
   { href: '/properties', label: 'Properties' },
@@ -49,7 +50,7 @@ export function Navbar() {
           ))}
           {user && (
             <Link
-              href={DASHBOARD_PATH[user.role]}
+              href={dashboardPathFor(user.role)}
               className={cn(
                 'text-sm font-medium transition-colors hover:text-foreground',
                 pathname.startsWith('/dashboard') ? 'text-accent' : 'text-foreground/80'

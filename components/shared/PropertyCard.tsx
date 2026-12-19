@@ -2,11 +2,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { formatCurrency, PLACEHOLDER_IMAGE } from '@/lib/utils';
-import type { Property } from '@/types';
+import type { ListingProperty } from '@/types/listing';
 
-export function PropertyCard({ property }: { property: Property }) {
+export function PropertyCard({ property }: { property: ListingProperty }) {
   const hasImage = property.images && property.images.length > 0;
   const image = hasImage ? property.images[0] : PLACEHOLDER_IMAGE;
+  const rooms = (property.rooms ?? []).filter((r) => r.isAvailable);
+  const fromPrice = rooms.length > 0 ? Math.min(...rooms.map((r) => r.price)) : property.price;
 
   return (
     <Link href={`/properties/${property.id}`} className="group block">
@@ -29,7 +31,8 @@ export function PropertyCard({ property }: { property: Property }) {
 
         {/* Price badge — top right */}
         <span className="absolute right-3 top-3 rounded-md bg-white px-3 py-1 text-sm font-semibold shadow-md">
-          {formatCurrency(property.price)}
+          {rooms.length > 0 && <span className="mr-1 font-normal text-muted-foreground">from</span>}
+          {formatCurrency(fromPrice)}
           <span className="font-normal text-muted-foreground">/mo</span>
         </span>
 
@@ -57,6 +60,21 @@ export function PropertyCard({ property }: { property: Property }) {
           <MapPin className="h-3.5 w-3.5 shrink-0 text-accent" />
           {property.location}
         </p>
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {property.university && (
+            <span>
+              Near {property.university}
+              {property.distanceKm != null ? ` · ${property.distanceKm} km` : ''}
+            </span>
+          )}
+          {rooms.length > 0 && <span>{rooms.length} room{rooms.length > 1 ? 's' : ''} available</span>}
+          {property.genderPref && property.genderPref !== 'ANY' && (
+            <span>{property.genderPref === 'MALE' ? 'Male only' : 'Female only'}</span>
+          )}
+          {property.holderType === 'LEASEHOLDER' && property.verificationStatus === 'VERIFIED' && (
+            <span className="font-semibold text-emerald-700">Verified</span>
+          )}
+        </div>
       </div>
     </Link>
   );
